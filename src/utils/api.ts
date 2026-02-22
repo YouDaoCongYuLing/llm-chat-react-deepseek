@@ -1,6 +1,6 @@
 import { useSettingStore } from '../stores/setting'
 
-const API_BASE_URL = 'https://api.siliconflow.cn/v1'
+const API_BASE_URL = 'https://api.deepseek.com/v1/chat/completions'
 
 export const createChatCompletion = async (messages: Array<{ role: string; content: string }>) => {
   const settingStore = useSettingStore.getState()
@@ -11,7 +11,6 @@ export const createChatCompletion = async (messages: Array<{ role: string; conte
     max_tokens: settingStore.settings.maxTokens,
     temperature: settingStore.settings.temperature,
     top_p: settingStore.settings.topP,
-    top_k: settingStore.settings.topK,
   }
 
   const options = {
@@ -25,7 +24,7 @@ export const createChatCompletion = async (messages: Array<{ role: string; conte
 
   try {
     const startTime = Date.now()
-    const response = await fetch(`${API_BASE_URL}/chat/completions`, options)
+    const response = await fetch(API_BASE_URL, options)
 
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`)

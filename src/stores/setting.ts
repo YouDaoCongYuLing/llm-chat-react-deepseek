@@ -9,7 +9,6 @@ export interface Settings {
   maxTokens: number
   temperature: number
   topP: number
-  topK: number
 }
 
 interface SettingStore {
@@ -18,13 +17,12 @@ interface SettingStore {
 
 
 const defaultSettings: Settings = {
-  model: 'deepseek-ai/DeepSeek-R1',
+  model: 'deepseek-chat',
   apiKey: '',
   stream: true,
   maxTokens: 4096,
   temperature: 0.7,
   topP: 0.7,
-  topK: 50,
 };
 
 export const useSettingStore = create<SettingStore>()(
@@ -51,17 +49,17 @@ export interface ModelOption {
 export const modelOptions: ModelOption[] = [
   {
     label: 'DeepSeek-R1',
-    value: 'deepseek-ai/DeepSeek-R1',
+    value: 'deepseek-reasoner',
     maxTokens: 16384,
   },
   {
     label: 'DeepSeek-V3',
-    value: 'deepseek-ai/DeepSeek-V3',
+    value: 'deepseek-chat',
     maxTokens: 4096,
   },
   {
     label: 'DeepSeek-V2.5',
-    value: 'deepseek-ai/DeepSeek-V2.5',
+    value: 'deepseek-chat',
     maxTokens: 4096,
   },
   {

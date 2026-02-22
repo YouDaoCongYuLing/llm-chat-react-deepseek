@@ -16,6 +16,7 @@
     "markdown-it": "^14.1.0",
     "markdown-it-emoji": "^3.0.0",
     "markdown-it-link-attributes": "^4.0.1",
+    "openai": "^6.22.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.26.0",
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@types/markdown-it": "^14.1.2",
+    "@types/node": "^25.3.0",
     "@types/react": "^18.3.5",
     "@types/react-dom": "^18.3.0",
     "@typescript-eslint/eslint-plugin": "^7.18.0",
@@ -33,6 +35,8 @@
     "eslint-plugin-react-refresh": "^0.4.11",
     "sass": "^1.83.4",
     "typescript": "^5.6.2",
-    "vite": "^6.0.11"
+    "vite": "^5.0.0",
+    "vite-plugin-dev-inspector": "^2.2.7",
+    "vite-plugin-react-inspector": "^0.3.3"
   }
 }
