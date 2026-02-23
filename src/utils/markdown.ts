@@ -11,7 +11,7 @@ const md = new MarkdownIt({
   html: true,
   breaks: true,
   linkify: true,
-  highlight: function (str, lang) {
+  highlight: function (str, lang):string {
     if (lang && hljs.getLanguage(lang)) {
       try {
         const highlighted = hljs.highlight(str, { language: lang, ignoreIllegals: true }).value
