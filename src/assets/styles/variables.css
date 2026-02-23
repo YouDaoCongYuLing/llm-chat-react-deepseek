@@ -21,7 +21,7 @@
   color: var(--code-text);
 }
 
-/* 代码块的暗色主题 */
+/* 代码块的暗色主题（单个代码块，向后兼容） */
 .code-block.dark-theme {
   --code-block-bg: #282c34; /* atom-one-dark 的背景色 */
   --code-header-bg: #21252b; /* 略深一点的头部背景色 */
@@ -42,6 +42,29 @@
 
 .code-block.dark-theme .code-header .code-lang {
   color: var(--code-lang-text);
+}
+
+/* 代码块的暗色主题（通过父容器 .code-dark-theme 控制所有代码块） */
+.code-dark-theme .code-block {
+  --code-block-bg: #282c34;
+  --code-header-bg: #21252b;
+  --code-border: #181a1f;
+  --code-lang-text: #abb2bf;
+  --code-header-button-hover-bg: #2c313a;
+  --code-text: #abb2bf;
+}
+
+.code-dark-theme .code-block pre.hljs {
+  background-color: #282c34;
+}
+
+.code-dark-theme .code-block .code-header {
+  background-color: #21252b;
+  border-color: #181a1f;
+}
+
+.code-dark-theme .code-block .code-header .code-lang {
+  color: #abb2bf;
 }
 
 

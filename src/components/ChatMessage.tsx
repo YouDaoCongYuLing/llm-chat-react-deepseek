@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 import { Message } from '../stores/chat'
 import { renderMarkdown } from '../utils/markdown'
+import darkIcon from '@/assets/photo/暗黑模式.png'
+import lightIcon from '@/assets/photo/明亮模式.png'
 import './ChatMessage.scss'
 
 interface ChatMessageProps {
@@ -14,6 +16,7 @@ const ChatMessage = ({ message, isLastAssistantMessage, onRegenerate }: ChatMess
   const [isDisliked, setIsDisliked] = useState(false)
   const [isCopied, setIsCopied] = useState(false)
   const [isReasoningExpanded, setIsReasoningExpanded] = useState(true)
+  const [isCodeDarkTheme, setIsCodeDarkTheme] = useState(false)
   const messageRef = useRef<HTMLDivElement>(null)
 
   const handleCopy = async () => {
@@ -51,23 +54,8 @@ const ChatMessage = ({ message, isLastAssistantMessage, onRegenerate }: ChatMess
     }
   }
 
-  const handleThemeToggle = (event: MouseEvent) => {
-    const target = event.target as HTMLElement
-    const codeBlock = target.closest('.code-block')
-    const themeBtn = target.closest('[data-action="theme"]')
-    if (!codeBlock || !themeBtn) return
-
-    const themeIcon = themeBtn.querySelector('img')
-    if (!themeIcon) return
-
-    const lightIcon = themeIcon.getAttribute('data-light-icon')
-    const darkIcon = themeIcon.getAttribute('data-dark-icon')
-
-    codeBlock.classList.toggle('dark-theme')
-    themeIcon.setAttribute(
-      'src',
-      codeBlock.classList.contains('dark-theme') ? lightIcon || '' : darkIcon || ''
-    )
+  const handleThemeToggle = () => {
+    setIsCodeDarkTheme(!isCodeDarkTheme)
   }
 
   useEffect(() => {
@@ -75,8 +63,6 @@ const ChatMessage = ({ message, isLastAssistantMessage, onRegenerate }: ChatMess
       const target = e.target as HTMLElement
       if (target.getAttribute('data-action') === 'copy') {
         handleCodeCopy(e)
-      } else if (target.getAttribute('data-action') === 'theme') {
-        handleThemeToggle(e)
       }
     }
 
@@ -132,7 +118,7 @@ const ChatMessage = ({ message, isLastAssistantMessage, onRegenerate }: ChatMess
           </>
         )}
 
-        <div className="bubble markdown-body" dangerouslySetInnerHTML={{ __html: renderedContent }} />
+        <div className={`bubble markdown-body ${isCodeDarkTheme ? 'code-dark-theme' : ''}`} dangerouslySetInnerHTML={{ __html: renderedContent }} />
 
         {message.role === 'assistant' && !message.loading && (
           <div className="message-actions">
@@ -152,6 +138,9 @@ const ChatMessage = ({ message, isLastAssistantMessage, onRegenerate }: ChatMess
                 src={isDisliked ? '/src/assets/photo/踩2.png' : '/src/assets/photo/踩.png'}
                 alt="dislike"
               />
+            </button>
+            <button className="action-btn" onClick={handleThemeToggle} data-tooltip={isCodeDarkTheme ? '切换代码亮色' : '切换代码暗色'}>
+              <img src={isCodeDarkTheme ? lightIcon : darkIcon} alt="theme" />
             </button>
             {message.completion_tokens && (
               <span className="tokens-info">
