@@ -56,6 +56,7 @@ const ChatInput = ({ loading, onSend }: ChatInputProps) => {
 
   return (
     <div className="chat-input-wrapper">
+      {/**文件预渲染 */}
       {fileList.length > 0 && (
         <div className="preview-area">
           {fileList.map((file) => (
@@ -81,13 +82,13 @@ const ChatInput = ({ loading, onSend }: ChatInputProps) => {
           ))}
         </div>
       )}
-
+      {/**输入框*/}
       <textarea
         value={inputValue}
         onChange={(e) => setInputValue(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder="输入消息，Enter 发送，Shift + Enter 换行"
-        rows={1}
+        rows={4}
         style={{
           minHeight: '24px',
           maxHeight: '144px',
@@ -96,6 +97,7 @@ const ChatInput = ({ loading, onSend }: ChatInputProps) => {
         }}
       />
 
+      {/**功能按钮 */}
       <div className="button-group">
         <input
           ref={fileInputRef}

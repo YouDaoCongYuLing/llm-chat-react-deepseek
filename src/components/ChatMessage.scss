@@ -66,6 +66,7 @@
 
       p {
         margin: 0;
+
         &:not(:last-child) {
           margin-bottom: 8px;
         }
@@ -97,7 +98,7 @@
         overflow: hidden;
         width: 100%;
 
-        > pre {
+        >pre {
           margin: 0 !important;
         }
 
@@ -185,6 +186,7 @@
 
       p {
         margin: 0;
+
         &:not(:last-child) {
           margin-bottom: 0.5rem;
         }
@@ -337,6 +339,7 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -383,7 +386,3 @@
     }
   }
 }
-
-
-
-

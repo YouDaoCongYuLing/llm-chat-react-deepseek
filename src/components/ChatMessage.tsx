@@ -117,7 +117,7 @@ const ChatMessage = ({ message, isLastAssistantMessage, onRegenerate }: ChatMess
             )}
           </>
         )}
-
+        {/*具体的对话内容*/}
         <div className={`bubble markdown-body ${isCodeDarkTheme ? 'code-dark-theme' : ''}`} dangerouslySetInnerHTML={{ __html: renderedContent }} />
 
         {message.role === 'assistant' && !message.loading && (
