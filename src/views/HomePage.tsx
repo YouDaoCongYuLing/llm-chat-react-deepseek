@@ -29,6 +29,7 @@ const HomePage = () => {
   }
 
   const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    
     if ((e.target as HTMLElement).classList.contains('search-dialog-overlay')) {
       setShowSearchDialog(false)
     }
@@ -47,7 +48,7 @@ const HomePage = () => {
             <div className="search-input">
               <span className="search-icon">🔍</span>
               <input type="text" placeholder="搜索" readOnly />
-              <div className="shortcut-key">⌘ K</div>
+              <div className="shortcut-key">Ctrl + K</div>
             </div>
           </div>
           <a href="https://github.com/Solomon-He/LLM-chat" target="_blank" rel="noopener noreferrer" className="github-link">

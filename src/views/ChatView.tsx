@@ -54,11 +54,13 @@ const ChatView = () => {
       updateLastMessage('', '', 0, 0, true)
 
       setIsLoading(true)
-      
+
       // 获取最新的消息列表
       const state = useChatStore.getState()
       const conversation = state.conversations.find((c) => c.id === currentConversationId)
-      const messages = (conversation?.messages || []).map(({ role, content }) => ({ role, content }))
+      //给API发的消息取消最后一个消息,因为最后一个是角色为AI的空消息，但是AI要求最后一个消息不能是角色为AI的消息
+      const messages = (conversation?.messages || []).slice(0, -1).map(({ role, content }) => ({ role, content }));
+
       const response = await createChatCompletion(messages)
 
       await messageHandler.handleResponse(

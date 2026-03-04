@@ -11,6 +11,8 @@ export interface MessageData {
   loading?: boolean
 }
 
+let messageIdCounter = 0
+
 export const messageHandler = {
   formatMessage(
     role: 'user' | 'assistant',
@@ -19,7 +21,7 @@ export const messageHandler = {
     files: FileItem[] = []
   ): MessageData {
     return {
-      id: Date.now(),
+      id: Date.now() + (messageIdCounter++),
       role,
       content,
       reasoning_content,
@@ -79,9 +81,9 @@ export const messageHandler = {
     updateCallback: (content: string, reasoning_content: string, tokens: number, speed: string) => void
   ) {
     updateCallback(
-      response.choices[0].message.content,
-      response.choices[0].message.reasoning_content || '',
-      response.usage.completion_tokens,
+      response.choices[0]?.message.content,
+      response.choices[0]?.message.reasoning_content || '',
+      response.usage?.completion_tokens,
       response.speed
     )
   },
@@ -92,7 +94,7 @@ export const messageHandler = {
     updateCallback: (content: string, reasoning_content: string, tokens: number, speed: string) => void
   ) {
     if (isStream) {
-      await this.handleStreamResponse(response as Response, updateCallback)
+      await this.handleStreamResponse(response, updateCallback)
     } else {
       this.handleNormalResponse(response, updateCallback)
     }

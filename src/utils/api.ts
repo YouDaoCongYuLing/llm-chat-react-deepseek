@@ -1,6 +1,9 @@
 import { useSettingStore } from '../stores/setting'
 
-const API_BASE_URL = 'https://api.deepseek.com/v1/chat/completions'
+/**
+ * 调用deepseek的API接口的相关设置
+ */
+const API_BASE_URL = 'https://api.deepseek.com/chat/completions'
 
 export const createChatCompletion = async (messages: Array<{ role: string; content: string }>) => {
   const settingStore = useSettingStore.getState()
@@ -11,6 +14,9 @@ export const createChatCompletion = async (messages: Array<{ role: string; conte
     max_tokens: settingStore.settings.maxTokens,
     temperature: settingStore.settings.temperature,
     top_p: settingStore.settings.topP,
+    thinking: {
+      type: "enabled"
+    }
   }
 
   const options = {
@@ -27,7 +33,9 @@ export const createChatCompletion = async (messages: Array<{ role: string; conte
     const response = await fetch(API_BASE_URL, options)
 
     if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`)
+      const errorText = await response.text()
+      console.error('API Error Response:', errorText)
+      throw new Error(`HTTP ${response.status}: ${errorText}`)
     }
 
     if (settingStore.settings.stream) {

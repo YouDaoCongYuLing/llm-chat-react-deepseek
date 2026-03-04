@@ -59,7 +59,7 @@ const PopupMenu = () => {
               新对话
             </button>
           </div>
-          <div className="divider"></div>
+          <div className="menu-divider"></div>
           <div className="menu-section">
             <div className="section-title">历史对话</div>
             <div className="history-list">

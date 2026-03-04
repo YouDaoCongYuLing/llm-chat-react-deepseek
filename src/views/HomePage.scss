@@ -181,7 +181,7 @@
 
       .mirror-text {
         position: relative;
-        z-index: 1;
+        z-index: 3;
         color: rgba(255, 255, 255, 0.9);
         font-weight: 700;
         text-transform: uppercase;
@@ -207,6 +207,7 @@
         height: 100%;
         background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.3), transparent);
         transition: 0.5s ease;
+        z-index: 2;
       }
 
       .liquid {
@@ -215,9 +216,8 @@
         left: 0;
         width: 200px;
         height: 200px;
-        background: #5a8ef5;
-        box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.3);
         transition: 0.5s;
+        z-index: 1;
 
         &::before,
         &::after {
@@ -228,7 +228,7 @@
           top: 0;
           left: 50%;
           transform: translate(-50%, -75%);
-          background: #fff;
+          background: white;
         }
 
         &::before {

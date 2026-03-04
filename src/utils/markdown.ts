@@ -9,11 +9,24 @@ const md = new MarkdownIt({
   html: true,
   breaks: true,
   linkify: true,
-  highlight: function (str, lang):string {
+  highlight: function (str, lang): string {
     if (lang && hljs.getLanguage(lang)) {
       try {
         const highlighted = hljs.highlight(str, { language: lang, ignoreIllegals: true }).value
-        return `<div class="code-block"><div class="code-header"><span class="code-lang">${lang}</span><div class="code-actions"><button class="code-action-btn" data-action="copy" data-tooltip="复制"><img src="${copyIcon}" alt="copy" /></button></div></div><pre class="hljs"><code>${highlighted}</code></pre></div>`
+        // 拆分成长多行模板字符串，逻辑更清晰
+        return `
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">${lang}</span>
+              <div class="code-actions">
+                <button class="code-action-btn" data-action="copy" data-tooltip="复制">
+                  <img src="${copyIcon}" alt="copy" />
+                </button>
+              </div>
+            </div>
+            <pre class="hljs"><code>${highlighted}</code></pre>
+          </div>
+        `.trim() // 去掉首尾空白，避免生成多余的空格/换行
       } catch (__) {
         // ignore
       }

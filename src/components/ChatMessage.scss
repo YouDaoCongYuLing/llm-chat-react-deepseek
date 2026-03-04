@@ -42,7 +42,7 @@
       .toggle-icon {
         font-size: 12px;
         color: #3f7af1;
-        transition: transform 0.2s;
+        transition: transform 0.5s;
 
         &.is-expanded {
           transform: rotate(180deg);
